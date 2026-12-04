@@ -8,7 +8,7 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="November" day="25" />
+    <date year="2026" month="December" day="4" />
     <abstract>
       <t>This working draft describes session authentication version 2, the scope of ACP1 and the experimental pinned-key Caller/Listener exchange introduced in Robotweax SRT 0.3.4.</t>
     </abstract>
@@ -16,7 +16,7 @@
   <middle>
     <section anchor="status">
       <name>Introduction</name>
-      <t>This is an unsubmitted working draft. The implementation baseline is Robotweax SRT commit fd9dac31675b12022579d28a748abb0839004cde. Session authentication is explicitly enabled, requires a passphrase and enforced encryption, and does not implicitly enable GCM.</t>
+      <t>This is an unsubmitted working draft. The implementation baseline is Robotweax SRT commit 9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69. Session authentication is explicitly enabled, requires a passphrase and enforced encryption, and does not implicitly enable GCM.</t>
       <t>Version 2 supports Caller/Listener. It has no fallback to ordinary SRT or version 1. Stock peers cannot establish this protected profile. ACP1 topology variants are experimental and are summarized separately, not implicitly incorporated into version 2.</t>
       <t>The descriptive sections record the pinned implementation. Recommendations in Open Issues are proposals for review, not approved changes to the existing wire format. Local API states describe this implementation and are not peer-visible protocol fields.</t>
     </section>
@@ -64,7 +64,7 @@
       <t>M1 has 136 content bytes: prefix, 32-byte Caller nonce, 64-byte ephemeral P-256 public key and 32-byte identity key identifier. M2 has 232 bytes: prefix, Listener nonce, ephemeral key and identifier of the same widths, then a 64-byte signature and 32-byte confirmation. M3 has 104 bytes: prefix, Caller signature and confirmation. Coordinates and signature integers are fixed-width big-endian values. The verifier enforces canonical low-S signatures. The peers cache the exact handshake payloads across retries.</t>
       <t>The transcript covers the 48-byte handshake information and all extensions, including Stream ID and any NPD record. It excludes INDUCTION and the outer 16-byte packet headers. The Listener digest covers length-prefixed M1 and M2 with proof fields zeroed. The Caller digest uses M1, the actual signed M2 and M3 with zeroed proof fields. Both hashes use the PEERAUTH v1 domain label and 32-bit network-order lengths.</t>
       <t>Ephemeral ECDH supplies the first HKDF stage. The second incorporates passphrase material derived with both nonces. Separate outputs key the two confirmations, the authenticated KM and parity envelopes, and the two directional wrapping keys. M2 proves Listener identity and ephemeral-key possession. M3 proves Caller identity and passphrase possession. The Caller obtains the Listener passphrase proof during authenticated runtime KM. Both directional key exchanges must complete within the original connect deadline before connection publication.</t>
-      <t>The envelope layouts for authenticated KM and parity carry over from v2 with profile-specific keying and label. Ordinary ACK, NAK, DROPREQ and SHUTDOWN remain outside proof coverage. A Listener serializes setup, so one pending child can delay new admissions until its deadline. The release records independent cryptographic review as outstanding. Pin distribution, revocation, transcript and key-schedule review, and independent interoperable vectors remain necessary to assess this profile.</t>
+      <t>The envelope layouts for authenticated KM and parity carry over from v2 with profile-specific keying and label. Ordinary ACK, NAK, DROPREQ and SHUTDOWN remain outside proof coverage. After sending M2, the Listener waits for M3 for half the connection timeout, clamped to one to three seconds and bounded by the original deadline. A silent Caller can occupy the serialized admission slot during that wait. Once M3 verifies, the original deadline governs the remaining setup. The release records independent cryptographic review as outstanding. Pin distribution, revocation, transcript and key-schedule review, and independent interoperable vectors remain necessary to assess this profile.</t>
     </section>
     <section anchor="security">
       <name>Security Considerations</name>
@@ -108,9 +108,9 @@
         </front>
         <seriesInfo name="Internet-Draft" value="draft-sharabayko-srt-01" />
       </reference>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/fd9dac31675b12022579d28a748abb0839004cde">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69">
         <front>
-          <title>Robotweax SRT 0.3.5 source and protocol contracts</title>
+          <title>Robotweax SRT 0.3.7 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>

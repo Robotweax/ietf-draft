@@ -1,0 +1,214 @@
+{
+  "tool": "@ietf-tools/idnits",
+  "version": "3.3.0",
+  "runs": [
+    {
+      "log": "idnits-final-online-authentication-xml-submission.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-authentication-00.xml",
+      "input_sha256": "0122ebc201b5dccadc137dc2a7b9c6363b346f277694551c1756112c6e96db6b",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-authentication-xml-normal.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-authentication-00.xml",
+      "input_sha256": "0122ebc201b5dccadc137dc2a7b9c6363b346f277694551c1756112c6e96db6b",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-authentication-txt-submission.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-authentication-00.txt",
+      "input_sha256": "6e65794cb065c470a1dac29e231af4fa8da90001860f90bb20420148a1f27323",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-authentication-txt-normal.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-authentication-00.txt",
+      "input_sha256": "6e65794cb065c470a1dac29e231af4fa8da90001860f90bb20420148a1f27323",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-hybrid-control-xml-submission.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-hybrid-control-00.xml",
+      "input_sha256": "0e0591800130d333b6437de36de90f248eb546a728d024d177b5954bb7cffe5d",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-hybrid-control-xml-normal.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-hybrid-control-00.xml",
+      "input_sha256": "0e0591800130d333b6437de36de90f248eb546a728d024d177b5954bb7cffe5d",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-hybrid-control-txt-submission.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-hybrid-control-00.txt",
+      "input_sha256": "7af4085e6bded2f2534324f8391b5088e09fa530a37e4ce59b631d4e34e44033",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-hybrid-control-txt-normal.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-hybrid-control-00.txt",
+      "input_sha256": "7af4085e6bded2f2534324f8391b5088e09fa530a37e4ce59b631d4e34e44033",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-multicast-xml-submission.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-multicast-00.xml",
+      "input_sha256": "d6c2d7097f9be846947eb3978a5d05c605d70de5a4bc6234d14fe1e0a63ed06a",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-multicast-xml-normal.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-multicast-00.xml",
+      "input_sha256": "d6c2d7097f9be846947eb3978a5d05c605d70de5a4bc6234d14fe1e0a63ed06a",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-multicast-txt-submission.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-multicast-00.txt",
+      "input_sha256": "eebeb1e5f08e3d83ba1563b40f865e9884e9543b392e572257c1357aa5a40b94",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-multicast-txt-normal.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-multicast-00.txt",
+      "input_sha256": "eebeb1e5f08e3d83ba1563b40f865e9884e9543b392e572257c1357aa5a40b94",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-null-packet-deletion-xml-submission.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-null-packet-deletion-00.xml",
+      "input_sha256": "c2b6da4f93cc461004b961f681feb0d269c5721310c1243357e40165dd56d4bb",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-null-packet-deletion-xml-normal.json",
+      "exit_code": 0,
+      "input": "drafts/draft-robotweax-srt-null-packet-deletion-00.xml",
+      "input_sha256": "c2b6da4f93cc461004b961f681feb0d269c5721310c1243357e40165dd56d4bb",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-null-packet-deletion-txt-submission.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-null-packet-deletion-00.txt",
+      "input_sha256": "5d578688d16b53509b9becc898ce024debc4c5041b95ffb7057810a68f9cb404",
+      "mode": "submission",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    },
+    {
+      "log": "idnits-final-online-null-packet-deletion-txt-normal.json",
+      "exit_code": 0,
+      "input": "build/draft-robotweax-srt-null-packet-deletion-00.txt",
+      "input_sha256": "5d578688d16b53509b9becc898ce024debc4c5041b95ffb7057810a68f9cb404",
+      "mode": "normal",
+      "offline": false,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "comment": 0
+      }
+    }
+  ]
+}

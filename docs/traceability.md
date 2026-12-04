@@ -61,3 +61,7 @@ The [release review](release-review-0.3.5.md) maps the receive-loop recheck to
 base sections 3.2.5 and 4.8.2 and the pacing changes to sections 5.1 and 5.2.1.
 The multicast and NPD drafts describe the observable effects within their own
 profiles. All four drafts cite the tagged 0.3.5 source.
+
+## 0.3.6 and 0.3.7 release delta
+
+EXT-02 and EXT-03 now have supported opt-in Robotweax profiles. MC-03 adds member-local evidence for CTR key selection. The authentication draft records the M3 wait and the NPD draft records the terminal-loss qualification boundary. The [release review](release-review-0.3.7.md) maps HSv5 setup, directional KM, per-path acknowledgement and Live pacing to the base specification.
