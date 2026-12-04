@@ -1,0 +1,687 @@
+{
+  "base_tag_object": "d7b6ba7959593db1d37bac8178c6bff26ecfc5b0",
+  "base_commit": "fd9dac31675b12022579d28a748abb0839004cde",
+  "release_tag_object": "f8d2b426e74f42dbe1eef9683a0de83ccb0d5995",
+  "implementation_commit": "9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69",
+  "claims": [
+    {
+      "id": "R037-01",
+      "destination": "docs/release-review-0.3.7.md",
+      "sources": [
+        {
+          "path": "src/live.cpp",
+          "needle": "std::min(framing_bytes",
+          "line": 96,
+          "sha256": "c74759ff762e92445f8465c64ac170c3cdb50697e4bbd093a4ad07184f864da3"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "needle": "Each Broadcast member",
+          "line": 65,
+          "sha256": "ccb3f6d830d4f3d1a56836c5433d64ac230bf3314c69667bd5f7d39622de2f57"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    },
+    {
+      "id": "R037-02",
+      "destination": "docs/release-review-0.3.7.md",
+      "sources": [
+        {
+          "path": "src/handshake.cpp",
+          "needle": "packet.syn_cookie == 0U",
+          "line": 396,
+          "sha256": "db8d958a184bf1671d68bdcd8a01787e316bf9e2e1bcd4ae4c2336f94a8cf7fc"
+        },
+        {
+          "path": "src/crypto.cpp",
+          "needle": "|| directional_key_pending_",
+          "line": 1588,
+          "sha256": "5b4315dfad7607a5bdd561be102cef8142a8a3f5be41829a5601f93aac9beb99"
+        },
+        {
+          "path": "tests/test_shared_handshake_key.cpp",
+          "needle": "TEST(crypto_session_shared_handshake_key_refuses_aes_gcm)",
+          "line": 129,
+          "sha256": "52a8263f608728cda9b3a5018257ee4510131140bd9dd38c58d4f9fad1495b42"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    },
+    {
+      "id": "R037-03",
+      "destination": "drafts/draft-robotweax-srt-authentication-00.xml#pinned-key",
+      "sources": [
+        {
+          "path": "src/compat/peer_authentication_handshake.cpp",
+          "needle": "proof_deadline_ = std::min",
+          "line": 417,
+          "sha256": "256d3471173238ba280e473ac37ec8e1e430ae49b7ae9e846384410242f484bf"
+        },
+        {
+          "path": "src/compat/peer_authentication_handshake.hpp",
+          "needle": "std::clamp(connection_timeout / 2",
+          "line": 37,
+          "sha256": "53c3de380fe02bd5efbcd514b1baa8531945508aa2f03ea88292e5d19b19c47a"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    },
+    {
+      "id": "R037-04",
+      "destination": "drafts/draft-robotweax-srt-multicast-00.xml",
+      "sources": [
+        {
+          "path": "src/session.cpp",
+          "needle": "result.receiver_member_copy_behind_group",
+          "line": 1098,
+          "sha256": "4ccf41dee1c68b31bfb0331f16bc500e1cc567e9fd4f95c51739ca88c0991948"
+        },
+        {
+          "path": "docs/encryption.md",
+          "needle": "reports that position to its key routing",
+          "line": 594,
+          "sha256": "e84e787222a68a4dd602d6c8cb25457e19037ddbe6e4242a76f62826250ac116"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    },
+    {
+      "id": "R037-05",
+      "destination": "docs/release-review-0.3.7.md",
+      "sources": [
+        {
+          "path": "docs/implementation-identity.md",
+          "needle": "Only one identity record is accepted",
+          "line": 119,
+          "sha256": "e2b6b4473d1ea2992ca446dac348c6d9eb9d49de8e4bab06c585b9ab56ef1c69"
+        },
+        {
+          "path": "docs/standby-rtt-foundation.md",
+          "needle": "Its exact 40-byte content",
+          "line": 56,
+          "sha256": "f18004a33606714c187cfb15d4f9ae710f8d55ec56cf4e78b10de0ca0b110510"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    },
+    {
+      "id": "R037-06",
+      "destination": "drafts/draft-robotweax-srt-null-packet-deletion-00.xml#transport",
+      "sources": [
+        {
+          "path": "docs/release-notes-0.3.7.md",
+          "needle": "dropping the last nine",
+          "line": 44,
+          "sha256": "de7efde0231683ccfa22f0c2c4f66b9c37ffade10bef4fc1d8cd2340860155e9"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    },
+    {
+      "id": "R037-07",
+      "destination": "docs/release-review-0.3.7.md",
+      "sources": [
+        {
+          "path": "docs/release-notes-0.3.7.md",
+          "needle": "same-commit retry",
+          "line": 40,
+          "sha256": "de7efde0231683ccfa22f0c2c4f66b9c37ffade10bef4fc1d8cd2340860155e9"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "needle": "Recheck Backup responsiveness",
+          "line": 11,
+          "sha256": "ccb3f6d830d4f3d1a56836c5433d64ac230bf3314c69667bd5f7d39622de2f57"
+        }
+      ],
+      "evidence": "source-reviewed; runtime tests not run in this pass"
+    }
+  ],
+  "changed_files": [
+    {
+      "status": "M",
+      "path": ".github/workflows/ci.yml"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/experimental-acp1.yml"
+    },
+    {
+      "status": "A",
+      "path": ".github/workflows/gosrt-interop.yml"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/linux-packages.yml"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/windows-bcrypt.yml"
+    },
+    {
+      "status": "M",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "status": "M",
+      "path": "CMakeLists.txt"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "M",
+      "path": "SECURITY.md"
+    },
+    {
+      "status": "A",
+      "path": "cmake/abi/robotweax-srt-0.3.6.txt"
+    },
+    {
+      "status": "A",
+      "path": "cmake/abi/robotweax-srt-0.3.7.txt"
+    },
+    {
+      "status": "M",
+      "path": "docs/README.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/api-compatibility.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/architecture.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/arq-first-fec.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/compatibility.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/connection-groups.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/crypto-backends.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/encryption.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/implementation-identity.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/null-packet-deletion.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/obs-windows.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/peer-authentication.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/protocol-edge-cases.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/release-notes-0.3.6.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/release-notes-0.3.7.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/socket-options.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/standby-rtt-foundation.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/testing.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/windows-bcrypt.md"
+    },
+    {
+      "status": "M",
+      "path": "include/robotweax/srt/crypto.hpp"
+    },
+    {
+      "status": "M",
+      "path": "include/robotweax/srt/live.hpp"
+    },
+    {
+      "status": "M",
+      "path": "include/robotweax/srt/receive_buffer.hpp"
+    },
+    {
+      "status": "M",
+      "path": "include/robotweax/srt/send_buffer.hpp"
+    },
+    {
+      "status": "M",
+      "path": "include/robotweax/srt/session.hpp"
+    },
+    {
+      "status": "M",
+      "path": "include/srt/srt.h"
+    },
+    {
+      "status": "M",
+      "path": "include/srt/version.h"
+    },
+    {
+      "status": "M",
+      "path": "interop/api_peer.cpp"
+    },
+    {
+      "status": "A",
+      "path": "interop/gosrt/go.mod"
+    },
+    {
+      "status": "A",
+      "path": "interop/gosrt/go.sum"
+    },
+    {
+      "status": "A",
+      "path": "interop/gosrt/main.go"
+    },
+    {
+      "status": "M",
+      "path": "interop/run_file_interop.py"
+    },
+    {
+      "status": "A",
+      "path": "interop/run_gosrt_interop.py"
+    },
+    {
+      "status": "M",
+      "path": "interop/run_mbedtls_peers.py"
+    },
+    {
+      "status": "M",
+      "path": "interop/tests/test_aead_contract.py"
+    },
+    {
+      "status": "M",
+      "path": "interop/tests/test_encrypted_file_interop.py"
+    },
+    {
+      "status": "A",
+      "path": "interop/tests/test_gosrt_interop.py"
+    },
+    {
+      "status": "A",
+      "path": "interop/tests/test_mbedtls_download_retry.py"
+    },
+    {
+      "status": "M",
+      "path": "interop/tests/test_mbedtls_rendezvous_ports.py"
+    },
+    {
+      "status": "A",
+      "path": "interop/tests/test_mbedtls_scenario_timeout.py"
+    },
+    {
+      "status": "M",
+      "path": "interop/tests/test_release_documentation.py"
+    },
+    {
+      "status": "M",
+      "path": "packaging/README.md"
+    },
+    {
+      "status": "M",
+      "path": "packaging/debian/changelog"
+    },
+    {
+      "status": "M",
+      "path": "packaging/fedora/robotweax-srt.spec"
+    },
+    {
+      "status": "M",
+      "path": "packaging/homebrew/robotweax-srt.rb"
+    },
+    {
+      "status": "M",
+      "path": "packaging/linux/README.md"
+    },
+    {
+      "status": "M",
+      "path": "packaging/linux/qualify-fedora.sh"
+    },
+    {
+      "status": "M",
+      "path": "packaging/linux/qualify-ubuntu.sh"
+    },
+    {
+      "status": "M",
+      "path": "packaging/qualification-0.3.5.md"
+    },
+    {
+      "status": "A",
+      "path": "packaging/source-0.3.6.json"
+    },
+    {
+      "status": "M",
+      "path": "packaging/tests/CMakeLists.txt"
+    },
+    {
+      "status": "M",
+      "path": "packaging/vcpkg/ports/robotweax-srt/portfile.cmake"
+    },
+    {
+      "status": "M",
+      "path": "packaging/vcpkg/ports/robotweax-srt/vcpkg.json"
+    },
+    {
+      "status": "M",
+      "path": "packaging/windows/README.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/SKILL.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/compatibility-matrix.csv"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/integration.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/qualification.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/shards.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/socket-profile.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/validation-linux.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/references/validation.md"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/scripts/smoke_live.py"
+    },
+    {
+      "status": "A",
+      "path": "skills/robotweax-srt/scripts/verify_artifact.py"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/connect_callback_executor.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/connection.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/epoll.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/group_registry.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/group_registry.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/listener_connection_setup_sources.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/listener_connection_setup_sources.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/listener_handshake_router.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/logging.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/message_io.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/message_io.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/peer_authentication_handshake.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/peer_authentication_handshake.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/platform_networking.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/process_owned.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/process_state.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/process_state.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/public_socket_options.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/random_identity.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/readiness.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/runtime_scheduler_service.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/runtime_work_executor_service.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/socket_io.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/socket_options.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/socket_registry.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/socket_registry.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/standby_rtt_service.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/transport_runtime.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/compat/transport_runtime.hpp"
+    },
+    {
+      "status": "M",
+      "path": "src/crypto.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/crypto_bcrypt.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/crypto_mbedtls.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/crypto_openssl.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/handshake.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/live.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/receive_buffer.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/send_buffer.cpp"
+    },
+    {
+      "status": "M",
+      "path": "src/session.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/crypto_provider_comparison/failures.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/crypto_provider_comparison/main.cpp"
+    },
+    {
+      "status": "A",
+      "path": "tests/crypto_provider_exit_probe.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/crypto_setup_failure_probe.cpp"
+    },
+    {
+      "status": "A",
+      "path": "tests/exit_finalization_probe.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_acp1_groups.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_caller_handshake_steps.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_compat_groups.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_compat_runtime.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_crypto.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_handshake.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_lifecycle.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_listener_admission.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_listener_handshake_router.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_live.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_npd_transport.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_peer_authentication_exchange.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_peer_handshake_metadata.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_receive_buffer.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_session.cpp"
+    },
+    {
+      "status": "A",
+      "path": "tests/test_shared_handshake_key.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_srt_compat.cpp"
+    },
+    {
+      "status": "M",
+      "path": "tests/test_srt_header.c"
+    },
+    {
+      "status": "M",
+      "path": "tools/build_mbedtls.py"
+    }
+  ]
+}

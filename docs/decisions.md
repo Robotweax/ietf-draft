@@ -146,3 +146,7 @@ extend the identifier, profile-combination and conformance work. Review CONFIG
 Independent vectors should cover exact NPD echo and restored payloads, plus the
 pinned-key transcript and the transition from identity proof to completed KM.
 Independent cryptographic review remains open.
+
+## 0.3.7 release dispositions
+
+Retain the four working drafts at revision 00. Track implementation identity and standby RTT under EXT-03 and EXT-02 pending identifier governance and independent peer evidence. Keep shared handshake keys outside the authenticated and group profiles. The ACP1 replacement failure and terminal FEC loss remain qualification limits. Group Authentication is deferred upstream. See the [release review](release-review-0.3.7.md).

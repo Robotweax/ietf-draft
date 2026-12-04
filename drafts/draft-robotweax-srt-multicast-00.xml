@@ -8,16 +8,16 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="November" day="25" />
+    <date year="2026" month="December" day="4" />
     <abstract>
-      <t>This document describes the experimental multicast dispatch profile implemented in Robotweax SRT 0.3.5. One sender transmits shared DATA over IP multicast while maintaining per-receiver unicast control and repair sessions. This initial editorial draft records the wire representation and identifies unresolved protocol and deployment requirements.</t>
+      <t>This document describes the experimental multicast dispatch profile implemented in Robotweax SRT 0.3.7. One sender transmits shared DATA over IP multicast while maintaining per-receiver unicast control and repair sessions. This initial editorial draft records the wire representation and identifies unresolved protocol and deployment requirements.</t>
     </abstract>
   </front>
   <middle>
     <section anchor="status">
       <name>Introduction</name>
       <t>This is an unsubmitted editorial draft. The document name remains provisional. It is not a complete independently implementable specification. Statements describing the implementation are implementation observations, not IETF consensus. Open issues are intentional and must be resolved or explicitly scoped before claiming conformance.</t>
-      <t>The baseline is Robotweax SRT commit fd9dac31675b12022579d28a748abb0839004cde. This profile uses Live Message Caller/Listener connections. Packet-filter FEC, File/Stream and Rendezvous are excluded. IPv4 multicast has documented sample qualification; an IPv6 encoding is not evidence of IPv6 deployment qualification.</t>
+      <t>The baseline is Robotweax SRT commit 9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69. This profile uses Live Message Caller/Listener connections. Packet-filter FEC, File/Stream and Rendezvous are excluded. IPv4 multicast has documented sample qualification; an IPv6 encoding is not evidence of IPv6 deployment qualification.</t>
       <t>The descriptive sections record the pinned implementation. Recommendations in Open Issues are proposals for review, not approved changes to the existing wire format. Local API states describe this implementation and are not peer-visible protocol fields.</t>
     </section>
     <section anchor="model">
@@ -74,7 +74,7 @@
     <section anchor="receive-generations">
       <name>Receive-Key Generations in 0.3.3</name>
       <t>The receiver now selects among retained generations using accepted sequence-position ranges and the intervening companion selector. A replacement frontier is a floor for the new generation, not always a ceiling for the retiring one. Delayed old DATA can remain eligible above that frontier until a companion position separates the generations. Eligibility also expires when retirement is at least half the sequence space behind the receive frontier; current keys are not expired by this rule. The rule assumes rotation within half the sequence space.</t>
-      <t>When position rules leave ambiguity, GCM verifies the policy-selected key first and then only eligible alternatives after an authentication failure; provider errors stop the attempt. Successful authentication identifies the generation and permits accepted-position updates. Failed opens preserve ciphertext and tag even with overlapping output and never publish unauthenticated plaintext. CTR has no such discriminator. While the companion following an observed retired generation is still current, ambiguous routing prefers that retired generation; after the companion also retires, it prefers the newest eligible key. It never inspects plaintext to choose, and an ambiguous choice does not extend accepted ranges. Complete executable retention, missing-companion and rollover vectors remain required for an independent specification.</t>
+      <t>When position rules leave ambiguity, GCM verifies the policy-selected key first and then only eligible alternatives after an authentication failure; provider errors stop the attempt. Successful authentication identifies the generation and permits accepted-position updates. Failed opens preserve ciphertext and tag even with overlapping output and never publish unauthenticated plaintext. CTR has no such discriminator. While the companion following an observed retired generation is still current, ambiguous routing prefers that retired generation; after the companion also retires, it prefers the newest eligible key. It never inspects plaintext to choose, and an ambiguous choice does not extend accepted ranges. When another group member has already delivered a sequence, the receiving member also reports its own late copy behind its receive window to key routing. This preserves evidence of the intervening key generation without advancing group delivery or delivering the copy twice. Complete executable retention, missing-companion and rollover vectors remain required for an independent specification.</t>
     </section>
     <section anchor="hybrid-scope">
       <name>Separate Hybrid Control Profile</name>
@@ -128,9 +128,9 @@
         </front>
         <seriesInfo name="Internet-Draft" value="draft-sharabayko-srt-01" />
       </reference>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/fd9dac31675b12022579d28a748abb0839004cde">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69">
         <front>
-          <title>Robotweax SRT 0.3.5 source and protocol contracts</title>
+          <title>Robotweax SRT 0.3.7 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>
