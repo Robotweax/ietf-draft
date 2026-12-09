@@ -1,8 +1,10 @@
 # SRT protocol draft work
 
-Editorial work for extensions implemented by Robotweax SRT 0.3.7, with earlier release evidence preserved.
+Editorial work for extensions implemented by Robotweax Transport 0.3.7, with earlier release evidence preserved.
 These documents are **unsubmitted working drafts**, not IETF standards,
 IANA allocations, or a claim of independent cryptographic review.
+
+Haivision created and open-sourced Secure Reliable Transport (SRT) and continues to maintain the protocol.
 
 ## Current release review
 
@@ -108,3 +110,5 @@ Use immutable source references and do not promote self-interoperability into
 independent interoperability. Record protocol changes in the decision register;
 do not silently change existing versioned wire formats. Do not copy upstream
 draft prose without preserving applicable attribution and rights notices.
+
+SRT is a registered trademark of Haivision Systems Inc. [SRT Alliance trademark terms](https://srtalliance.org/membership-terms/).
