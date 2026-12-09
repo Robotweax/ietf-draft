@@ -1,12 +1,12 @@
 # Scope and baseline
 
-Review date: 2026-12-04. Current delta: [0.3.7 release review](release-review-0.3.7.md).
+Review date: 2026-12-09. Current delta: [0.4.0 release review](release-review-0.4.0.md).
 
 ## Immutable implementation baseline
 
-Current release: Robotweax SRT `v0.3.7`, annotated tag object
-`f8d2b426e74f42dbe1eef9683a0de83ccb0d5995`, peeled commit
-`9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69`.
+Current release: Robotweax Transport `v0.4.0`, annotated tag object
+`75ee75e46a04f77bc96a4a7e2329629305468d3e`, peeled commit
+`31c0293bb99a0a25e6ff5ee3a71ed259913b56ab`.
 
 Historical 0.3.2 audit: `235cbdb6c0b0d1950b3e74d623ffc21108bf3ef1` is the
 **annotated tag object**, not a commit; it peels to
@@ -14,7 +14,7 @@ Historical 0.3.2 audit: `235cbdb6c0b0d1950b3e74d623ffc21108bf3ef1` is the
 `implementation_commit`. Git resolves its file references to that commit, so
 those hashes and test provenance are preserved rather than relabeled as 0.3.3.
 
-Project version 0.3.7, ABI 0.3, compatible API 1.5.7 and HSv5 are separate axes.
+Project version 0.4.0, ABI 0.4, compatible API 1.5.7 and HSv5 are separate axes.
 Unreleased branches and adjacent projects remain outside this baseline.
 
 ## Specification baselines

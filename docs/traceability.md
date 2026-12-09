@@ -65,3 +65,7 @@ profiles. All four drafts cite the tagged 0.3.5 source.
 ## 0.3.6 and 0.3.7 release delta
 
 EXT-02 and EXT-03 now have supported opt-in Robotweax profiles. MC-03 adds member-local evidence for CTR key selection. The authentication draft records the M3 wait and the NPD draft records the terminal-loss qualification boundary. The [release review](release-review-0.3.7.md) maps HSv5 setup, directional KM, per-path acknowledgement and Live pacing to the base specification.
+
+## Robotweax Transport 0.4.0
+
+The authentication draft adds AG1 group admission and records the ACP1 transcript change. The NPD draft reflects ACP1 coverage. The multicast and hybrid drafts record egress loss and overlap recovery behavior. See the [release review](release-review-0.4.0.md).
