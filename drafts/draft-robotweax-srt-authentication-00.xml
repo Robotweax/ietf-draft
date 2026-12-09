@@ -8,15 +8,15 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="December" day="4" />
+    <date year="2026" month="December" day="9" />
     <abstract>
-      <t>This working draft describes session authentication version 2, the scope of ACP1 and the experimental pinned-key Caller/Listener exchange introduced in Robotweax SRT 0.3.4.</t>
+      <t>This working draft describes session authentication version 2, the scope of ACP1 and the experimental pinned-key Caller/Listener exchange introduced in Robotweax SRT 0.3.4. It also describes the experimental authenticated Backup group profile in Robotweax Transport 0.4.0.</t>
     </abstract>
   </front>
   <middle>
     <section anchor="status">
       <name>Introduction</name>
-      <t>This is an unsubmitted working draft. The implementation baseline is Robotweax SRT commit 9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69. Session authentication is explicitly enabled, requires a passphrase and enforced encryption, and does not implicitly enable GCM.</t>
+      <t>This is an unsubmitted working draft. The implementation baseline is Robotweax Transport commit 31c0293bb99a0a25e6ff5ee3a71ed259913b56ab. Session authentication is explicitly enabled, requires a passphrase and enforced encryption, and does not implicitly enable GCM.</t>
       <t>Version 2 supports Caller/Listener. It has no fallback to ordinary SRT or version 1. Stock peers cannot establish this protected profile. ACP1 topology variants are experimental and are summarized separately, not implicitly incorporated into version 2.</t>
       <t>The descriptive sections record the pinned implementation. Recommendations in Open Issues are proposals for review, not approved changes to the existing wire format. Local API states describe this implementation and are not peer-visible protocol fields.</t>
     </section>
@@ -49,7 +49,7 @@
       <name>Separate Experimental ACP1 Work</name>
       <t>ACP1 uses user-defined control type 0x7fff and provisional subtype 0x7f05. Its envelope is 16-byte outer header, uint32 envelope version 1, uint64 counter, original control packet (16-byte header plus body), and 32-byte HMAC-SHA256 tag. It adds 60 bytes. Direction keys and a 64-position replay window protect runtime controls before transport-state mutation.</t>
       <t>Session-authentication versions 3, 4, 5 and 6 select ordinary Caller/Listener, Rendezvous, Caller/Listener group members and Group Rendezvous respectively. They bind different nonce, cookie and membership contexts. They are not interchangeable versions of one topology. Full KDF/context/envelope and state-machine definitions are deferred to a separate drafting pass.</t>
-      <t>ACP1 does not authenticate all handshake fields and does not change CTR DATA integrity. Its PBKDF-to-HKDF construction, coverage, loss/replay behavior and per-member lifecycle require independent review. No support or full-transport-security claim follows from this summary.</t>
+      <t>Robotweax Transport 0.4.0 requires explicit AES-GCM for ACP1. Both proofs bind the canonical two-peer setup parameters, including sequence numbers, MSS, flow windows, cookies, HSREQ/HSRSP settings, congestion controller, NPD negotiation, Stream ID and packet filter. Diagnostic implementation identity remains outside the proof. Its PBKDF-to-HKDF construction, coverage, loss/replay behavior and per-member lifecycle require independent review. No support or full-transport-security claim follows from this summary.</t>
     </section>
     <section anchor="hybrid">
       <name>Separate Hybrid Authentication Context</name>
@@ -64,7 +64,13 @@
       <t>M1 has 136 content bytes: prefix, 32-byte Caller nonce, 64-byte ephemeral P-256 public key and 32-byte identity key identifier. M2 has 232 bytes: prefix, Listener nonce, ephemeral key and identifier of the same widths, then a 64-byte signature and 32-byte confirmation. M3 has 104 bytes: prefix, Caller signature and confirmation. Coordinates and signature integers are fixed-width big-endian values. The verifier enforces canonical low-S signatures. The peers cache the exact handshake payloads across retries.</t>
       <t>The transcript covers the 48-byte handshake information and all extensions, including Stream ID and any NPD record. It excludes INDUCTION and the outer 16-byte packet headers. The Listener digest covers length-prefixed M1 and M2 with proof fields zeroed. The Caller digest uses M1, the actual signed M2 and M3 with zeroed proof fields. Both hashes use the PEERAUTH v1 domain label and 32-bit network-order lengths.</t>
       <t>Ephemeral ECDH supplies the first HKDF stage. The second incorporates passphrase material derived with both nonces. Separate outputs key the two confirmations, the authenticated KM and parity envelopes, and the two directional wrapping keys. M2 proves Listener identity and ephemeral-key possession. M3 proves Caller identity and passphrase possession. The Caller obtains the Listener passphrase proof during authenticated runtime KM. Both directional key exchanges must complete within the original connect deadline before connection publication.</t>
-      <t>The envelope layouts for authenticated KM and parity carry over from v2 with profile-specific keying and label. Ordinary ACK, NAK, DROPREQ and SHUTDOWN remain outside proof coverage. After sending M2, the Listener waits for M3 for half the connection timeout, clamped to one to three seconds and bounded by the original deadline. A silent Caller can occupy the serialized admission slot during that wait. Once M3 verifies, the original deadline governs the remaining setup. The release records independent cryptographic review as outstanding. Pin distribution, revocation, transcript and key-schedule review, and independent interoperable vectors remain necessary to assess this profile.</t>
+      <t>The envelope layouts for authenticated KM and parity carry over from v2 with profile-specific keying and label. Ordinary ACK, NAK, DROPREQ and SHUTDOWN remain outside proof coverage. After sending M2, the Listener waits for M3 for half the connection timeout, clamped to one to three seconds and bounded by the original deadline. The Listener tracks up to 64 pending setups by peer endpoint and Caller socket ID. The default limit per normalized source address is two. Before proof verification it limits its response volume to three times the bytes received for that setup. Once M3 verifies, the original deadline governs the remaining setup. The release records independent cryptographic review as outstanding. Pin distribution, revocation, transcript and key-schedule review, and independent interoperable vectors remain necessary to assess this profile.</t>
+    </section>
+    <section anchor="ag1">
+      <name>Experimental Authenticated Backup Group Members</name>
+      <t>Robotweax Transport 0.4.0 implements AG1 in an opt-in private test profile for Backup groups. Provisional handshake CONFIG type 0x7f17 identifies AG1. Its cryptographic labels separate the exchange from the individual pinned-key profile. CREATE and JOIN bind the group and member context. JOIN requires the committed group incarnation, an available slot and the same verified public key identifier as the creator.</t>
+      <t>After proof verification and initial key exchange, the Listener presents a prepared member to its application. Only explicit commit permits media delivery. A successful Caller key exchange alone cannot establish that the Listener committed the member.</t>
+      <t>Each member uses its initial directional traffic keys for at most 2^24 sequence positions from its initial sequence number. The member drains and ends at the limit. Members starting at the same position can expire together. Continuity requires the application to commit a replacement in time. Ordinary ACK, NAK, DROPREQ, KEEPALIVE and SHUTDOWN controls remain unauthenticated. The release reports symbolic checks and synthetic tests. Independent cryptographic review and interoperability evidence remain open.</t>
     </section>
     <section anchor="security">
       <name>Security Considerations</name>
@@ -75,7 +81,7 @@
     <section anchor="iana">
       <name>IANA Considerations</name>
       <t>No allocation request is made in this initial editorial version. Handshake 0x7f10 and runtime 0x7f03, 0x7f04 and 0x7f05 are provisional implementation values, not registered assignments. Determine namespace policy and migration before publication.</t>
-      <t>The experimental peer-authentication CONFIG value 0x7f16 is provisional. Hybrid recovery also uses the number 0x7f16 in the distinct runtime user-defined control subtype namespace.</t>
+      <t>AG1 CONFIG 0x7f17 and the hybrid runtime subtype 0x7f17 occupy separate namespaces. The experimental peer-authentication CONFIG value 0x7f16 is provisional. Hybrid recovery also uses the number 0x7f16 in the distinct runtime user-defined control subtype namespace.</t>
     </section>
     <section anchor="issues">
       <name>Open Issues</name>
@@ -108,9 +114,9 @@
         </front>
         <seriesInfo name="Internet-Draft" value="draft-sharabayko-srt-01" />
       </reference>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/31c0293bb99a0a25e6ff5ee3a71ed259913b56ab">
         <front>
-          <title>Robotweax SRT 0.3.7 source and protocol contracts</title>
+          <title>Robotweax Transport 0.4.0 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>

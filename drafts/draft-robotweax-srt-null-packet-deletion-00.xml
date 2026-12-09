@@ -8,7 +8,7 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="December" day="4" />
+    <date year="2026" month="December" day="9" />
     <abstract>
       <t>This document describes the experimental null packet deletion profile introduced in Robotweax SRT 0.3.4. Peers negotiate a per-DATA-packet bitmap that allows the receiver to reconstruct canonical MPEG transport stream null packets while preserving message boundaries and timestamps.</t>
     </abstract>
@@ -38,7 +38,7 @@
     </section>
     <section anchor="security">
       <name>Security Considerations</name>
-      <t>Ordinary session authentication v2 and ACP1 leave the NPD offer and echo outside their handshake proof. The endpoints can consequently disagree on DATA decoding if negotiation is altered. The separate pinned-key profile covers these records in its CONCLUSION transcript. DATA confidentiality and integrity depend on cipher selection. Receivers bound reconstructed size before handing bytes to the application.</t>
+      <t>Session authentication v2 leaves the NPD offer and echo outside its proof, so altered negotiation can produce different DATA decoding decisions. In 0.4.0, experimental ACP1 binds both peers' NPD settings in its canonical handshake transcript and requires AES-GCM. The separate pinned-key profile covers these records in its CONCLUSION transcript. DATA confidentiality and integrity depend on cipher selection. Receivers bound reconstructed size before handing bytes to the application.</t>
     </section>
     <section anchor="iana">
       <name>IANA Considerations</name>
@@ -56,9 +56,9 @@
   <back>
     <references>
       <name>Informative References</name>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/31c0293bb99a0a25e6ff5ee3a71ed259913b56ab">
         <front>
-          <title>Robotweax SRT 0.3.7 source and protocol contracts</title>
+          <title>Robotweax Transport 0.4.0 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>

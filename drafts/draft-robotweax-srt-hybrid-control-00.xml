@@ -8,15 +8,15 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="December" day="4" />
+    <date year="2026" month="December" day="9" />
     <abstract>
-      <t>This unsubmitted working draft inventories the separately enabled hybrid multicast control components in Robotweax SRT 0.3.3. It records their provisional wire identities, authentication boundary and delivery-policy constraints. It is not a complete independently implementable protocol or a supported security profile.</t>
+      <t>This unsubmitted working draft inventories the separately enabled hybrid multicast control components introduced in Robotweax SRT 0.3.3 and reviewed in Robotweax Transport 0.4.0. It records their provisional wire identities, authentication boundary and delivery-policy constraints. It is not a complete independently implementable protocol or a supported security profile.</t>
     </abstract>
   </front>
   <middle>
     <section anchor="status">
       <name>Introduction</name>
-      <t>Implementation observations refer to commit 9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69. The document name and publication route are provisional. Hybrid control requires explicit experimental ACP1 and HYBRID_CONTROL build options, both default-off, plus explicitly provisioned internal owners. No public hybrid C API is introduced. IPv4 native integration and protocol-engine address encodings have different qualification boundaries.</t>
+      <t>Implementation observations refer to commit 31c0293bb99a0a25e6ff5ee3a71ed259913b56ab. The document name and publication route are provisional. Hybrid control requires explicit experimental ACP1 and HYBRID_CONTROL build options, both default-off, plus explicitly provisioned internal owners. No public hybrid C API is introduced. IPv4 native integration and protocol-engine address encodings have different qualification boundaries.</t>
       <t>The profile augments independent-source multicast and its coordinated sender with a separate pairwise control context. Native SRT handshake decoders still reject session-authentication version 7. There is no hybrid capability CONFIG extension. Ordinary multicast, authentication v2 and ACP1 v3 through v6 are not silently upgraded. Existing DATA cipher, KM and protected repair identity remain separate.</t>
     </section>
     <section anchor="capability">
@@ -52,6 +52,10 @@
       <t>The hybrid media sample applies a local live catch-up policy. It can discard unread buffered media and reports skipped positions. It does not guarantee lossless failover or decoder continuity. Peer high-water reports do not independently authorize the local discard cursor. Source-failure recovery has a specific session-retention exception; other published member detachment closes the unicast connection.</t>
       <t>Loopback and release-reported timing qualification do not establish IGMP behavior, WAN limits, arbitrary fan-out, throughput, fairness or hostile-network availability. Budget, history, expiry and manual recovery remain part of the deployment contract.</t>
     </section>
+    <section anchor="return-boundary">
+      <name>Return to Multicast</name>
+      <t>In 0.4.0 the receiver starts retaining evidence for the overlap boundary when its service accepts the authenticated overlap reply. The bridge checks the matching revision before using this evidence, even if the exact-copy cache has since advanced. Return skips originals never sent. Losing membership after exhausting the recovery budget reports exhaustion immediately.</t>
+    </section>
     <section anchor="security">
       <name>Security Considerations</name>
       <t>The exchange occurs after ordinary multicast admission. Binding the source context later does not authenticate the earlier announcement or prevent initial join/source-filter steering. No complete-handshake authentication claim is made. Pairwise credentials isolate control authorization only to the extent that provisioning and owner lifetime are correct.</t>
@@ -75,9 +79,9 @@
   <back>
     <references>
       <name>Informative References</name>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/srt/tree/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/31c0293bb99a0a25e6ff5ee3a71ed259913b56ab">
         <front>
-          <title>Robotweax SRT 0.3.7 source and protocol contracts</title>
+          <title>Robotweax Transport 0.4.0 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>
