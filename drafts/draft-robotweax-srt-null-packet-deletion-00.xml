@@ -8,7 +8,7 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="December" day="9" />
+    <date year="2026" month="December" day="16" />
     <abstract>
       <t>This document describes the experimental null packet deletion profile introduced in Robotweax SRT 0.3.4. Peers negotiate a per-DATA-packet bitmap that allows the receiver to reconstruct canonical MPEG transport stream null packets while preserving message boundaries and timestamps.</t>
     </abstract>
@@ -56,9 +56,9 @@
   <back>
     <references>
       <name>Informative References</name>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/31c0293bb99a0a25e6ff5ee3a71ed259913b56ab">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/7a28a3907029e8032f53400458412099c30da7e8">
         <front>
-          <title>Robotweax Transport 0.4.0 source and protocol contracts</title>
+          <title>Robotweax Transport 0.5.0 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>

@@ -154,3 +154,7 @@ Retain the four working drafts at revision 00. Track implementation identity and
 ## Robotweax Transport 0.4.0
 
 Keep AG1 separate from individual pinned-key authentication and ACP1. Track handshake CONFIG 0x7f17 separately from hybrid runtime subtype 0x7f17. Before proposing interoperable AG1 requirements, complete the wire specification, independent peer tests and external cryptographic review. See the [release review](release-review-0.4.0.md).
+
+## Robotweax Transport 0.5.0
+
+Document public GROUP_BOUND under pinned-key CONFIG 0x7f16. Reserve the description of CONFIG 0x7f17 for private AG1. Track independent peer vectors for each public mode, commit acknowledgement and rotation boundaries before recommending deployment as an interoperable standard. See the [release review](release-review-0.5.0.md).

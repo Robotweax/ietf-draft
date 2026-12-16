@@ -8,16 +8,16 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="December" day="9" />
+    <date year="2026" month="December" day="16" />
     <abstract>
-      <t>This document describes the experimental multicast dispatch profile implemented in Robotweax Transport 0.4.0. One sender transmits shared DATA over IP multicast while maintaining per-receiver unicast control and repair sessions. This initial editorial draft records the wire representation and identifies unresolved protocol and deployment requirements.</t>
+      <t>This document describes the experimental multicast dispatch profile implemented in Robotweax Transport 0.5.0. One sender transmits shared DATA over IP multicast while maintaining per-receiver unicast control and repair sessions. This initial editorial draft records the wire representation and identifies unresolved protocol and deployment requirements.</t>
     </abstract>
   </front>
   <middle>
     <section anchor="status">
       <name>Introduction</name>
       <t>This is an unsubmitted editorial draft. The document name remains provisional. It is not a complete independently implementable specification. Statements describing the implementation are implementation observations, not IETF consensus. Open issues are intentional and must be resolved or explicitly scoped before claiming conformance.</t>
-      <t>The baseline is Robotweax Transport commit 31c0293bb99a0a25e6ff5ee3a71ed259913b56ab. This profile uses Live Message Caller/Listener connections. Packet-filter FEC, File/Stream and Rendezvous are excluded. IPv4 multicast has documented sample qualification; an IPv6 encoding is not evidence of IPv6 deployment qualification.</t>
+      <t>The baseline is Robotweax Transport commit 7a28a3907029e8032f53400458412099c30da7e8. This profile uses Live Message Caller/Listener connections. Packet-filter FEC, File/Stream and Rendezvous are excluded. IPv4 multicast has documented sample qualification; an IPv6 encoding is not evidence of IPv6 deployment qualification.</t>
       <t>The descriptive sections record the pinned implementation. Recommendations in Open Issues are proposals for review, not approved changes to the existing wire format. Local API states describe this implementation and are not peer-visible protocol fields.</t>
     </section>
     <section anchor="model">
@@ -132,9 +132,9 @@
         </front>
         <seriesInfo name="Internet-Draft" value="draft-sharabayko-srt-01" />
       </reference>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/31c0293bb99a0a25e6ff5ee3a71ed259913b56ab">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/7a28a3907029e8032f53400458412099c30da7e8">
         <front>
-          <title>Robotweax Transport 0.4.0 source and protocol contracts</title>
+          <title>Robotweax Transport 0.5.0 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>
