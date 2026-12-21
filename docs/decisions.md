@@ -158,3 +158,7 @@ Keep AG1 separate from individual pinned-key authentication and ACP1. Track hand
 ## Robotweax Transport 0.5.0
 
 Document public GROUP_BOUND under pinned-key CONFIG 0x7f16. Reserve the description of CONFIG 0x7f17 for private AG1. Track independent peer vectors for each public mode, commit acknowledgement and rotation boundaries before recommending deployment as an interoperable standard. See the [release review](release-review-0.5.0.md).
+
+## Robotweax Transport 1.0.1
+
+Keep PEERAUTH v2-KEM separate from session authentication v2, P-256 PEERAUTH v1 and hybrid multicast control. Record the handshake and runtime namespaces independently. Complete independent protected-peer interoperability and wire vectors before treating the overview as a standalone specification. See the [release review](release-review-1.0.1.md).

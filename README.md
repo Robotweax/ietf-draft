@@ -1,6 +1,6 @@
 # SRT protocol draft work
 
-Editorial work for extensions implemented by Robotweax Transport 0.5.0, with earlier release evidence preserved.
+Editorial work for extensions implemented by Robotweax Transport 1.0.1, with earlier release evidence preserved.
 These documents are **unsubmitted working drafts**, not IETF standards,
 IANA allocations, or a claim of independent cryptographic review.
 
@@ -10,10 +10,10 @@ Haivision created and open-sourced Secure Reliable Transport (SRT) and continues
 
 ## Current release review
 
-The [0.5.0 release review](docs/release-review-0.5.0.md) maps the release
-to the working drafts. See the [delta ledger](audit/release-0.5.0.json)
-and [editorial validation](docs/validation-0.5.0.md). The
-[0.4.0 review](docs/release-review-0.4.0.md) records the previous baseline.
+The [1.0.1 release review](docs/release-review-1.0.1.md) maps the release
+to the working drafts. See the [delta ledger](audit/release-1.0.1.json)
+and [editorial validation](docs/validation-1.0.1.md). The
+[0.5.0 review](docs/release-review-0.5.0.md) records the previous baseline.
 
 ## Audit and publication status
 
@@ -98,7 +98,7 @@ The runner discovers all working drafts and can retain release-specific evidence
 
 ```sh
 python3 tools/check_nits.py --idnits /path/to/idnits --online \
-  --evidence-dir evidence/release-0.5.0
+  --evidence-dir evidence/release-1.0.1
 ```
 
 The `--online` flag permits reference metadata lookups; it does not submit documents. The

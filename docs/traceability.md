@@ -73,3 +73,7 @@ The authentication draft adds AG1 group admission and records the ACP1 transcrip
 ## Robotweax Transport 0.5.0
 
 The authentication draft maps the five PEERAUTH flag values, passwordless key derivation, GROUP_BOUND admission and group rotation limits to tagged source. The private AG1 section retains its distinct identifier and lifetime rules. See the [release review](release-review-0.5.0.md).
+
+## Robotweax Transport 1.0.1
+
+The authentication draft adds PEERAUTH v2-KEM suite selection, bounded handshake slices, publication conditions and the ACP1 v2 runtime identifiers. The NPD draft distinguishes service selection from negotiated null deletion. See the [release review](release-review-1.0.1.md).

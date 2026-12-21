@@ -8,15 +8,15 @@
         <email>marc@robotweax.ai</email>
       </address>
     </author>
-    <date year="2026" month="December" day="16" />
+    <date year="2026" month="December" day="21" />
     <abstract>
-      <t>This unsubmitted working draft inventories the separately enabled hybrid multicast control components introduced in Robotweax SRT 0.3.3 and reviewed in Robotweax Transport 0.5.0. It records their provisional wire identities, authentication boundary and delivery-policy constraints. It is not a complete independently implementable protocol or a supported security profile.</t>
+      <t>This unsubmitted working draft inventories the separately enabled hybrid multicast control components introduced in Robotweax SRT 0.3.3 and reviewed in Robotweax Transport 1.0.1. It records their provisional wire identities, authentication boundary and delivery-policy constraints. It is not a complete independently implementable protocol or a supported security profile.</t>
     </abstract>
   </front>
   <middle>
     <section anchor="status">
       <name>Introduction</name>
-      <t>Implementation observations refer to commit 7a28a3907029e8032f53400458412099c30da7e8. The document name and publication route are provisional. Hybrid control requires ACP1 support and the default-off HYBRID_CONTROL build option, plus explicitly provisioned internal owners. No public hybrid C API is introduced. IPv4 native integration and protocol-engine address encodings have different qualification boundaries.</t>
+      <t>Implementation observations refer to commit 87144bd010f2f678ea4d9b5254e816c0e9e7f133. The document name and publication route are provisional. Hybrid control requires ACP1 support and the default-off HYBRID_CONTROL build option, plus explicitly provisioned internal owners. No public hybrid C API is introduced. IPv4 native integration and protocol-engine address encodings have different qualification boundaries.</t>
       <t>The profile augments independent-source multicast and its coordinated sender with a separate pairwise control context. Native SRT handshake decoders still reject session-authentication version 7. There is no hybrid capability CONFIG extension. Ordinary multicast, authentication v2 and ACP1 v3 through v6 are not silently upgraded. Existing DATA cipher, KM and protected repair identity remain separate.</t>
     </section>
     <section anchor="capability">
@@ -79,9 +79,9 @@
   <back>
     <references>
       <name>Informative References</name>
-      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/7a28a3907029e8032f53400458412099c30da7e8">
+      <reference anchor="RWSRT" target="https://github.com/Robotweax/transport/tree/87144bd010f2f678ea4d9b5254e816c0e9e7f133">
         <front>
-          <title>Robotweax Transport 0.5.0 source and protocol contracts</title>
+          <title>Robotweax Transport 1.0.1 source and protocol contracts</title>
           <author fullname="Robotweax" />
           <date year="2026" />
         </front>
